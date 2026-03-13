@@ -1,0 +1,304 @@
+.customize-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1f25 0%, #2b3441 100%);
+  color: white;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo de puntos */
+.dots-background {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.customize-content {
+  margin-left: 200px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Categorías principales */
+.main-categories {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 10;
+}
+
+.main-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: white;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(5px);
+  width: 160px;
+}
+
+.main-category i {
+  font-size: 1.2em;
+  width: 24px;
+  text-align: center;
+}
+
+.main-category.active {
+  background: rgba(0, 247, 255, 0.1);
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+  transform: translateX(5px);
+}
+
+.main-category:hover:not(.active) {
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+  transform: translateX(5px);
+}
+
+/* Ajuste del cubo central */
+.cube-preview {
+  perspective: 1000px;
+  width: 200px;
+  height: 200px;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.3s;
+}
+
+.preview-section .cube {
+  animation: rotateCube 10s infinite linear;
+}
+
+/* Cubos pequeños en la grid */
+.cube-preview.small {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  perspective: 600px;
+}
+
+.cube-preview.small .cube {
+  transform: rotateX(-20deg) rotateY(45deg);
+}
+
+/* Estructura básica de las caras */
+.cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: visible;
+  transition: all 0.3s ease;
+}
+
+/* Posicionamiento de las caras para el cubo central */
+.preview-section .cube .front  { transform: translateZ(100px); }
+.preview-section .cube .back   { transform: rotateY(180deg) translateZ(100px); }
+.preview-section .cube .right  { transform: rotateY(90deg) translateZ(100px); }
+.preview-section .cube .left   { transform: rotateY(-90deg) translateZ(100px); }
+.preview-section .cube .top    { transform: rotateX(90deg) translateZ(100px); }
+.preview-section .cube .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+/* Posicionamiento de las caras para cubos pequeños */
+.cube-preview.small .cube .front  { transform: translateZ(30px); }
+.cube-preview.small .cube .back   { transform: rotateY(180deg) translateZ(30px); }
+.cube-preview.small .cube .right  { transform: rotateY(90deg) translateZ(30px); }
+.cube-preview.small .cube .left   { transform: rotateY(-90deg) translateZ(30px); }
+.cube-preview.small .cube .top    { transform: rotateX(90deg) translateZ(30px); }
+.cube-preview.small .cube .bottom { transform: rotateX(-90deg) translateZ(30px); }
+
+/* Animaciones */
+@keyframes rotateCube {
+  0% { transform: rotateX(-20deg) rotateY(0deg); }
+  100% { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+/* Ajuste del hover */
+.customize-item:hover .cube {
+  transform: rotateX(-15deg) rotateY(45deg) scale(1.1);
+}
+
+.customize-item {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.customize-item:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.customize-item h3 {
+  font-size: 0.8em;
+  margin: 5px 0;
+}
+
+/* Botones de equipar/desbloquear */
+.equip-button,
+.unlock-button {
+  width: 100%;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.equip-button {
+  background: #00f7ff;
+  color: #1a1f25;
+}
+
+.unlock-button {
+  background: #e74c3c;
+  color: white;
+}
+
+/* Badges */
+.lock-overlay,
+.equipped-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 4px;
+  border-radius: 50%;
+  font-size: 0.8em;
+}
+
+.customize-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #00f7ff;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.back-button:hover {
+  transform: translateX(-5px);
+}
+
+.preview-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+}
+
+.categories-section {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.category-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.category-button.active,
+.category-button:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+}
+
+.category-icon {
+  font-size: 1.2em;
+}
+
+.item-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 10px;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Animaciones para las skins especiales */
+@keyframes lavaFlow {
+  from { background-position: 0 0; }
+  to { background-position: 100% 100%; }
+}
+
+@keyframes matrixFlow {
+  from { background-position: 0 0; }
+  to { background-position: 0 10px; }
+}
+
+@keyframes rainbow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Grid de 3 columnas */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+} 

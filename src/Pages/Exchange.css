@@ -1,0 +1,672 @@
+.exchange-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(45deg, #1a1a1a, #2d3436);
+}
+
+/* Efecto de partículas/estrellas en movimiento */
+.exchange-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: 0 0, 25px 25px;
+  animation: backgroundScroll 20s linear infinite;
+  opacity: 0.1;
+}
+
+.exchange-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  margin-left: calc(200px + 20px);
+  margin-right: 120px;
+  padding: 0 20px;
+}
+
+/* Stats container style */
+.stats-container {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.stats-box {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+  animation: float 4s ease-in-out infinite;
+}
+
+.stats-box:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.stats-box img {
+  width: 16px;
+  height: 16px;
+}
+
+.stats-box span {
+  color: white;
+  font-size: 0.9em;
+}
+
+/* Exchange rows styles */
+.exchange-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 40px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.exchange-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  color: white;
+  gap: 15px;
+}
+
+.exchange-row:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.from-currency, .to-currency {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1em;
+}
+
+.exchange-arrow {
+  color: #00f7ff;
+  font-size: 1.2em;
+}
+
+.from-currency img, .to-currency img {
+  width: 20px;
+  height: 20px;
+}
+
+.currency-name {
+  display: none; /* Ocultamos el nombre para hacer el botón más compacto */
+}
+
+.amount {
+  font-weight: bold;
+  color: #00f7ff;
+  min-width: 25px;
+  text-align: right;
+}
+
+/* Efecto de click */
+.exchange-row:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Efecto de éxito en el intercambio */
+@keyframes successPulse {
+  0% {
+    border-color: #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+  }
+  100% {
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.exchange-success {
+  animation: successPulse 1s ease-out;
+}
+
+.exchange-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-button.active {
+  border-color: #00f7ff;
+  background: rgba(0, 247, 255, 0.1);
+}
+
+.market-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.market-rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.market-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.market-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+}
+
+.rate {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.rate.up {
+  color: #2ecc71;
+}
+
+.rate.down {
+  color: #e74c3c;
+}
+
+.rate-chart {
+  height: 150px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.market-actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+
+.market-actions input {
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: white;
+}
+
+.market-actions button {
+  padding: 8px;
+  background: linear-gradient(45deg, #00f7ff, #0097e6);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.market-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.market-view {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 247, 255, 0.1);
+  box-shadow: 
+    0 0 20px rgba(0, 247, 255, 0.1),
+    inset 0 0 20px rgba(0, 247, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.market-view:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+}
+
+.current-rate {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 1.2em;
+}
+
+.rate-value {
+  color: #00f7ff;
+  font-weight: bold;
+}
+
+.chart-container {
+  margin: 8px 0;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  height: 120px;
+  width: 100%;
+  position: relative;
+}
+
+.market-exchange {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.market-exchange input {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9em;
+  transition: all 0.3s;
+}
+
+.market-exchange input:focus {
+  outline: none;
+  border-color: #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.market-exchange button {
+  padding: 6px 12px;
+  background: linear-gradient(45deg, #00f7ff, #0097e6);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.9em;
+}
+
+.market-exchange button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.mode-selection {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.mode-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  width: 300px;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.mode-card:hover {
+  border-color: #00f7ff;
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+}
+
+.mode-icon {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+.mode-card h2 {
+  color: #00f7ff;
+  margin: 0 0 15px 0;
+}
+
+.mode-card p {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 20px;
+}
+
+.mode-example {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 1.2em;
+}
+
+.change-mode-button {
+  position: absolute;
+  top: 100px;
+  right: 20px;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.change-mode-button:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.side-menu {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px 15px;
+  border-radius: 0 15px 15px 0;
+  backdrop-filter: blur(10px);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 150px;
+}
+
+.menu-item:hover {
+  background: rgba(0, 247, 255, 0.1);
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.2);
+}
+
+.menu-icon {
+  font-size: 1.5em;
+  min-width: 30px;
+  text-align: center;
+}
+
+.menu-text {
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.exchange-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 80px 20px 40px;
+  scroll-margin-top: 40px;
+  position: relative;
+}
+
+.exchange-section:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 247, 255, 0.5),
+    transparent
+  );
+}
+
+.section-title {
+  color: #00f7ff;
+  font-size: 2em;
+  margin-bottom: 30px;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: #00f7ff;
+  box-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+.menu-item.active {
+  background: rgba(0, 247, 255, 0.15);
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.2);
+}
+
+.menu-item:hover:not(.active) {
+  background: rgba(0, 247, 255, 0.1);
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.2);
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.market-header {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.market-header h3 {
+  color: #00f7ff;
+  margin: 0;
+  font-size: 1em;
+  position: relative;
+  display: inline-block;
+}
+
+.market-header h3::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f7ff, transparent);
+  animation: pulse 2s infinite;
+}
+
+.rate-value {
+  font-size: 0.9em;
+}
+
+.chart-container {
+  margin: 8px 0;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  height: 120px;
+  width: 100%;
+  position: relative;
+}
+
+.market-exchange {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.market-exchange input {
+  padding: 4px 8px;
+  font-size: 0.8em;
+}
+
+.market-exchange button {
+  padding: 4px 8px;
+  font-size: 0.8em;
+}
+
+/* ... resto del CSS igual ... */
+
+/* Ajustamos el tamaño del texto en los ejes */
+.recharts-text {
+  font-size: 10px;
+}
+
+/* Hacemos el tooltip más compacto */
+.recharts-tooltip-wrapper {
+  font-size: 12px;
+}
+
+.currency-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.currency-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* Esto eliminará el fondo blanco/gris */
+  filter: brightness(1.2) contrast(1.2); /* Mejora la visibilidad */
+}
+
+/* Para fondos oscuros */
+.dark-theme .currency-icon img {
+  mix-blend-mode: screen; /* Mejor para fondos oscuros */
+}
+
+.glow-effect {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.section-decoration {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(0, 247, 255, 0.1);
+  transform: rotate(45deg);
+  opacity: 0.1;
+}
+
+.decoration-left {
+  left: -100px;
+  top: 50%;
+}
+
+.decoration-right {
+  right: -100px;
+  bottom: 50%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.stats-box {
+  animation: float 4s ease-in-out infinite;
+}
+
+.market-header h3 {
+  position: relative;
+  display: inline-block;
+}
+
+.market-header h3::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f7ff, transparent);
+  animation: pulse 2s infinite;
+}
+
+.trend-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9em;
+}
+
+.trend-arrow {
+  font-size: 1.2em;
+  animation: bounce 1s infinite;
+}
+
+.trend-arrow.up { color: #2ecc71; }
+.trend-arrow.down { color: #e74c3c; }
+
+@keyframes backgroundScroll {
+  0% {
+    background-position: 0 0, 25px 25px;
+  }
+  100% {
+    background-position: 50px 0, 75px 25px;
+  }
+} 

@@ -1,0 +1,53 @@
+.market-chart-container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-family: var(--font-subtitle);
+  color: white;
+  margin: 0;
+}
+
+.timeframe-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.timeframe-buttons button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: white;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.timeframe-buttons button.active,
+.timeframe-buttons button:hover {
+  border-color: #00f7ff;
+  background: rgba(0, 247, 255, 0.1);
+}
+
+.chart-container {
+  position: relative;
+}
+
+/* Estilos para el tooltip de Recharts */
+.recharts-tooltip-wrapper {
+  font-family: var(--font-text);
+}
+
+.recharts-tooltip-item {
+  color: white !important;
+} 

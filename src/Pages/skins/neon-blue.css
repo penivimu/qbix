@@ -1,0 +1,28 @@
+.skin-neon-blue .cube-face {
+  border: 2px solid #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+}
+
+.skin-neon-blue .front {
+  background: #00f7ff;
+}
+
+.skin-neon-blue .back {
+  background: #0066ff;
+}
+
+.skin-neon-blue .right {
+  background: #00ccff;
+}
+
+.skin-neon-blue .left {
+  background: #0099ff;
+}
+
+.skin-neon-blue .top {
+  background: #00ddff;
+}
+
+.skin-neon-blue .bottom {
+  background: #0088ff;
+} 

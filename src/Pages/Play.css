@@ -1,0 +1,527 @@
+.play-container {
+  min-height: 100vh;
+  height: 100vh; /* Forzar altura exacta */
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de partículas/puntos */
+.play-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: 0 0, 25px 25px;
+  animation: backgroundScroll 20s linear infinite;
+  opacity: 0.1;
+}
+
+/* Cubo 3D mejorado */
+.cube-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cube-container {
+  perspective: 1000px;
+  width: 200px;
+  height: 200px;
+  cursor: grab;
+  position: relative;
+}
+
+.cube-container:active {
+  cursor: grabbing;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease;
+}
+
+/* Mejora visual de las caras */
+.cube-face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(45deg, #2c3e50, #34495e);
+  border: 2px solid #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.front { 
+  transform: rotateY(0deg) translateZ(100px);
+  background: linear-gradient(45deg, #34495e, #2c3e50);
+}
+
+.back { 
+  transform: rotateY(180deg) translateZ(100px);
+  background: linear-gradient(-45deg, #34495e, #2c3e50);
+}
+
+.right { 
+  transform: rotateY(90deg) translateZ(100px);
+  background: linear-gradient(90deg, #34495e, #2c3e50);
+}
+
+.left { 
+  transform: rotateY(-90deg) translateZ(100px);
+  background: linear-gradient(-90deg, #34495e, #2c3e50);
+}
+
+.top { 
+  transform: rotateX(90deg) translateZ(100px);
+  background: linear-gradient(180deg, #34495e, #2c3e50);
+}
+
+.bottom { 
+  transform: rotateX(-90deg) translateZ(100px);
+  background: linear-gradient(0deg, #34495e, #2c3e50);
+}
+
+/* Mejora el efecto de hover */
+.cube:hover {
+  animation: none; /* Desactivamos la animación al hacer hover */
+}
+
+.cube-container:hover .cube-face {
+  border-color: rgba(0, 247, 255, 0.8);
+  box-shadow: 
+    inset 0 0 30px rgba(0, 247, 255, 0.2),
+    0 0 20px rgba(0, 247, 255, 0.4);
+}
+
+/* Opciones de juego a los lados */
+.game-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Reducido de 30px */
+  padding: 10px;
+}
+
+.left-options {
+  position: absolute;
+  left: 30px; /* Reducido de 50px */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.right-options {
+  position: absolute;
+  right: 30px; /* Reducido de 50px */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.game-option {
+  width: 120px; /* Reducido de 150px */
+  height: 120px; /* Reducido de 150px */
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(0, 247, 255, 0.2);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+/* Mejoramos el estilo de los iconos */
+.game-option i {
+  font-size: 2em;
+  color: #00f7ff;
+  margin-bottom: 5px;
+  transition: all 0.3s;
+}
+
+.game-option:hover i {
+  transform: scale(1.1);
+  text-shadow: 0 0 15px rgba(0, 247, 255, 0.8);
+}
+
+.game-option span {
+  color: white;
+  font-size: 0.9em;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+}
+
+/* Efecto especial para el icono de intercambio */
+.game-option .fa-coins {
+  transition: transform 0.3s ease;
+}
+
+.game-option:hover .fa-coins {
+  animation: coinsJingle 0.5s ease infinite;
+  color: gold;
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes coinsJingle {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* Efecto especial para el icono de la tienda */
+.game-option .fa-cube {
+  transition: transform 0.3s ease;
+}
+
+.game-option:hover .fa-cube {
+  animation: cubeRotate 2s infinite;
+}
+
+@keyframes cubeRotate {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+.game-option:hover {
+  transform: translateY(-5px);
+  border-color: #00f7ff;
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+}
+
+.cube-title {
+  color: #00f7ff;
+  font-size: 1.2em;
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+  margin: 20px 0;
+  text-align: center;
+  animation: titlePulse 2s infinite;
+}
+
+/* Animaciones */
+@keyframes backgroundScroll {
+  0% {
+    background-position: 0 0, 25px 25px;
+  }
+  100% {
+    background-position: 50px 0, 75px 25px;
+  }
+}
+
+@keyframes cubeGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 247, 255, 0.5);
+  }
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    opacity: 0.7;
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(0, 247, 255, 0.8);
+  }
+}
+
+/* Botón de volver */
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(0, 247, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.back-button:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+/* Media queries para responsividad */
+@media (max-width: 800px) { /* Cambiado de 1200px */
+  .game-options {
+    position: relative;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .left-options, .right-options {
+    position: static;
+    transform: none;
+  }
+
+  .play-container {
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 20px;
+  }
+
+  .cube-container {
+    margin: 20px 0;
+  }
+
+  .game-option {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Mantener los estilos existentes de las tarjetas pero ajustar el fondo */
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+  padding: 20px;
+  margin-top: 60px;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: #00f7ff;
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+}
+
+.game-title {
+  font-size: 3em;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+  animation: glowTitle 2s infinite alternate;
+}
+
+@keyframes glowTitle {
+  from {
+    text-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+  }
+  to {
+    text-shadow: 0 0 30px rgba(0, 247, 255, 0.8);
+  }
+}
+
+.click-effect {
+  position: absolute;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 247, 255, 0.8);
+  transform: translate(-50%, -50%);
+  animation: clickRipple 1s ease-out;
+  z-index: 1000;
+}
+
+@keyframes clickRipple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(0, 247, 255, 0.8);
+  }
+  100% {
+    width: 100px;
+    height: 100px;
+    opacity: 0;
+    box-shadow: 0 0 40px rgba(0, 247, 255, 0);
+  }
+}
+
+.cube-face:active {
+  background: linear-gradient(45deg, #3d5a74, #446b8c);
+  border-color: rgba(0, 247, 255, 1);
+  box-shadow: 
+    inset 0 0 40px rgba(0, 247, 255, 0.4),
+    0 0 30px rgba(0, 247, 255, 0.5);
+}
+
+.cube-title.clicking {
+  animation: clickPulse 0.3s ease-out;
+}
+
+@keyframes clickPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.game-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.game-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: all 0.3s;
+}
+
+.game-option:hover .game-icon img {
+  filter: brightness(0) invert(1) drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+  opacity: 1;
+  transform: scale(1.1) rotate(10deg);
+}
+
+/* Estilo para los cubos de juego */
+.game-box {
+  perspective: 1000px;
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+}
+
+.game-box .box {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: all 0.3s;
+  transform: perspective(1000px) rotateX(10deg);
+}
+
+.game-box .box-lid,
+.game-box .box-front,
+.game-box .box-back,
+.game-box .box-left,
+.game-box .box-right,
+.game-box .box-bottom {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #2c3e50, #34495e);
+  border: 2px solid #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.game-box .box-lid {
+  transform-origin: top;
+  transform: rotateX(0);
+}
+
+.game-box .box-front { transform: rotateY(0) translateZ(60px); }
+.game-box .box-back { transform: rotateY(180deg) translateZ(60px); }
+.game-box .box-left { transform: rotateY(-90deg) translateZ(60px); }
+.game-box .box-right { transform: rotateY(90deg) translateZ(60px); }
+.game-box .box-top { transform: rotateX(90deg) translateZ(60px); }
+.game-box .box-bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+.game-box .box-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  z-index: 2;
+}
+
+.game-box .box-content i {
+  font-size: 1.8em;
+  color: #00f7ff;
+}
+
+.game-box .box-content span {
+  font-size: 0.9em;
+  text-align: center;
+}
+
+/* Efectos hover */
+.game-box:hover .box {
+  transform: perspective(1000px) rotateX(15deg) scale(1.05);
+}
+
+.game-box:hover .box-lid,
+.game-box:hover .box-front,
+.game-box:hover .box-back,
+.game-box:hover .box-left,
+.game-box:hover .box-right,
+.game-box:hover .box-bottom {
+  border-color: rgba(0, 247, 255, 0.8);
+  box-shadow: 
+    inset 0 0 30px rgba(0, 247, 255, 0.2),
+    0 0 20px rgba(0, 247, 255, 0.4);
+}
+
+/* Efecto click */
+.game-box:active .box {
+  transform: perspective(1000px) rotateX(15deg) scale(0.95);
+}
+
+.game-box:active .box-content i {
+  transform: scale(0.9);
+  color: rgba(0, 247, 255, 1);
+}
+
+/* Efecto especial para el icono de aspectos */
+.game-option .fa-palette {
+  transition: transform 0.3s ease;
+}
+
+.game-option:hover .fa-palette {
+  animation: paletteGlow 2s infinite;
+  color: #00f7ff;
+  text-shadow: 0 0 15px rgba(0, 247, 255, 0.8);
+}
+
+@keyframes paletteGlow {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+} 

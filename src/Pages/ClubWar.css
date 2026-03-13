@@ -1,0 +1,37 @@
+.club-war-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1f25 0%, #2b3441 100%);
+  padding: 80px 20px 20px;
+  color: white;
+}
+
+.war-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.war-status {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  margin-top: 40px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.war-status:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+}
+
+.war-status p {
+  margin: 10px 0;
+  font-size: 1.2em;
+}
+
+.war-status p:first-child {
+  font-size: 1.5em;
+  color: #00f7ff;
+} 

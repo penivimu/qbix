@@ -1,0 +1,133 @@
+.club-search-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1f25 0%, #2b3441 100%);
+  padding: 80px 20px 20px;
+  color: white;
+}
+
+.search-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1.1em;
+  transition: all 0.3s;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: #00f7ff;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+}
+
+.filters {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.filter-select {
+  padding: 8px 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  cursor: pointer;
+}
+
+.clubs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+.club-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.club-card:hover {
+  border-color: #00f7ff;
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+  transform: translateY(-5px);
+}
+
+.club-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.9em;
+}
+
+.status-badge.abierto {
+  background: rgba(39, 174, 96, 0.3);
+  color: #2ecc71;
+}
+
+.status-badge.invitación {
+  background: rgba(241, 196, 15, 0.3);
+  color: #f1c40f;
+}
+
+.status-badge.cerrado {
+  background: rgba(231, 76, 60, 0.3);
+  color: #e74c3c;
+}
+
+.club-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.join-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #00f7ff, #0097e6);
+  color: white;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.join-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.4);
+} 

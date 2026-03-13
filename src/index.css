@@ -1,0 +1,140 @@
+/* Importar fuentes de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Variables para fuentes */
+  --font-title: 'Orbitron', sans-serif;      /* Para títulos principales */
+  --font-subtitle: 'Rajdhani', sans-serif;    /* Para subtítulos y apartados */
+  --font-text: 'Inter', sans-serif;           /* Para texto general */
+}
+
+/* Estilos globales */
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clases de utilidad para fuentes que se pueden usar en cualquier componente */
+.main-title {
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.section-title {
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+h2, h3 {
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+button {
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+input, textarea, select {
+  font-family: var(--font-text);
+}
+
+/* Clases de utilidad adicionales */
+.font-title {
+  font-family: var(--font-title) !important;
+}
+
+.font-subtitle {
+  font-family: var(--font-subtitle) !important;
+}
+
+.font-text {
+  font-family: var(--font-text) !important;
+}
+
+/* Estilos para elementos comunes */
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid transparent;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.back-button::before {
+  content: '←';
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s ease-out;
+}
+
+.back-button span {
+  position: relative;
+  transition: transform 0.3s ease-out;
+}
+
+.back-button:hover {
+  background: rgba(0, 247, 255, 0.1);
+  border-color: #00f7ff;
+  padding-right: 25px;
+}
+
+.back-button:hover::before {
+  opacity: 1;
+  transform: translateX(30px);
+}
+
+.back-button:hover span {
+  transform: translateX(15px);
+}
+
+.nav-button {
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.card-title {
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stat-label {
+  font-family: var(--font-text);
+}
+
+.stat-value {
+  font-family: var(--font-subtitle);
+  font-weight: 600;
+}

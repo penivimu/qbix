@@ -1,0 +1,351 @@
+.game-container {
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1f25 0%, #2b3441 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Sección superior - Rol y estado */
+.role-announcement {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+}
+
+/* Sección central - Área de juego */
+.game-table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px;
+}
+
+/* Secciones de jugadores */
+.opponent-section, 
+.player-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Estilos del cubo */
+.cube-container {
+  perspective: 1000px;
+  width: 50px;
+  height: 50px;
+  position: relative;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #2c3e50, #34495e);
+  border: 1px solid #00f7ff;
+  box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+  backface-visibility: visible;
+}
+
+.front  { transform: rotateY(0deg) translateZ(25px); }
+.back   { transform: rotateY(180deg) translateZ(25px); }
+.right  { transform: rotateY(90deg) translateZ(25px); }
+.left   { transform: rotateY(-90deg) translateZ(25px); }
+.top    { transform: rotateX(90deg) translateZ(25px); }
+.bottom { transform: rotateX(-90deg) translateZ(25px); }
+
+/* Posicionamiento específico */
+.opponent .cube {
+  transform: rotateX(20deg) rotateY(-15deg);
+}
+
+.player .cube {
+  transform: rotateX(-10deg) rotateY(-15deg);
+}
+
+.cube-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(26px);
+  color: #00f7ff;
+  font-size: 1em;
+  text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+  z-index: 1;
+}
+
+/* Ajuste de tamaño para el oponente */
+.opponent-section {
+  transform: scale(0.8);
+}
+
+/* Efectos hover */
+.cube-container:hover .cube {
+  transform: scale(1.1) rotateX(0) rotateY(0);
+}
+
+.cube-container:hover .cube-face {
+  border-color: rgba(0, 247, 255, 1);
+  box-shadow: 
+    0 0 30px rgba(0, 247, 255, 0.5),
+    inset 0 0 50px rgba(0, 247, 255, 0.2);
+}
+
+/* Avatares */
+.player-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-avatar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.opponent-section .player-avatar {
+  transform: scale(0.8);
+}
+
+.player-section {
+  margin-top: 40px;
+}
+
+.phase-overlay {
+  display: none;
+}
+
+.results-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  padding: 40px;
+  border-radius: 15px;
+  border: 2px solid #00f7ff;
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+  text-align: center;
+  z-index: 1000;
+}
+
+.results-overlay button {
+  width: 200px;
+  padding: 15px 0;
+  margin-top: 20px;
+  background-color: #0078D7;
+  color: white;
+  border: 2px solid #000;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.results-overlay button:hover {
+  transform: scale(1.02);
+  background-color: #005BB5;
+}
+
+/* Vistas específicas para cada rol */
+.viewer-view {
+  background: linear-gradient(135deg, #1a1f25 0%, #2b3441 100%);
+}
+
+.negotiator-view {
+  background: linear-gradient(135deg, #2d1a25 0%, #412b2b 100%);
+}
+
+.role-badge {
+  width: 220px;
+  font-size: 1.2em;
+  padding: 15px 0;
+  border-radius: 12px;
+  color: white;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  animation: pulseRole 2s infinite;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.role-badge.observer {
+  background: linear-gradient(45deg, #00a8ff, #0097e6);
+  box-shadow: 0 0 20px rgba(0, 168, 255, 0.4);
+}
+
+.role-badge.negotiator {
+  background: linear-gradient(45deg, #ff3366, #ff6b6b);
+  box-shadow: 0 0 20px rgba(255, 51, 102, 0.4);
+}
+
+.role-instruction {
+  width: 220px;
+  color: white;
+  font-size: 1em;
+  text-align: center;
+  margin: 5px 0;
+  transition: opacity 0.3s;
+}
+
+.countdown {
+  width: 220px;
+  font-size: 1.8em;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  text-align: center;
+  transition: opacity 0.3s;
+}
+
+@keyframes pulseRole {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Colores específicos para cada rol */
+.viewer-view .cube-face,
+.viewer-view .cube-front,
+.viewer-view .cube-back,
+.viewer-view .cube-left,
+.viewer-view .cube-right,
+.viewer-view .cube-bottom {
+  border: 2px solid #00f7ff;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.negotiator-view .cube-face,
+.negotiator-view .cube-front,
+.negotiator-view .cube-back,
+.negotiator-view .cube-left,
+.negotiator-view .cube-right,
+.negotiator-view .cube-bottom {
+  border: 2px solid #ff3366;
+  box-shadow: 0 0 15px rgba(255, 51, 102, 0.3);
+}
+
+/* Estilos para los botones de finalizar */
+.finish-button.requested {
+  background: linear-gradient(45deg, #666, #999) !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.finish-button.accept {
+  background: linear-gradient(45deg, #00ff88, #00cc69);
+  animation: pulseAccept 2s infinite;
+}
+
+@keyframes pulseAccept {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Actualizar los estilos de los botones según el rol */
+.viewer-view .controls button {
+  background: linear-gradient(45deg, #00a8ff, #0097e6);
+}
+
+.negotiator-view .controls button {
+  background: linear-gradient(45deg, #ff3366, #ff6b6b);
+}
+
+.viewer-view .controls button:hover {
+  box-shadow: 0 5px 15px rgba(0, 168, 255, 0.4);
+}
+
+.negotiator-view .controls button:hover {
+  box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+}
+
+/* Animación de rotación para el intercambio */
+@keyframes rotateClockwise {
+  0% {
+    transform: rotate(0deg) translateX(0);
+  }
+  50% {
+    transform: rotate(180deg) translateX(100px);
+  }
+  100% {
+    transform: rotate(360deg) translateX(0);
+  }
+}
+
+.box.rotating {
+  animation: rotateClockwise 1s ease-in-out;
+}
+
+/* Animación para la caja del jugador */
+@keyframes moveToOpponent {
+  0% {
+    transform: perspective(1000px) rotateX(5deg) translateY(0);
+    width: 160px;
+    height: 160px;
+  }
+  50% {
+    transform: perspective(1000px) rotateX(12.5deg) translateY(-100px) translateX(-150px);
+    width: 140px;
+    height: 140px;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(20deg) translateY(-200px);
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@keyframes moveToPlayer {
+  0% {
+    transform: perspective(1000px) rotateX(20deg) translateY(0);
+    width: 120px;
+    height: 120px;
+  }
+  50% {
+    transform: perspective(1000px) rotateX(12.5deg) translateY(100px) translateX(150px);
+    width: 140px;
+    height: 140px;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(5deg) translateY(200px);
+    width: 160px;
+    height: 160px;
+  }
+}
+
+.box {
+  transition: width 1s, height 1s;
+}
+
+.player-box .box.rotating {
+  animation: moveToOpponent 1s ease-in-out forwards;
+}
+
+.opponent-box .box.rotating {
+  animation: moveToPlayer 1s ease-in-out forwards;
+}
+
+/* Asegurarnos de que las cajas mantengan sus tamaños después de la animación */
+.opponent-box .box {
+  width: 120px;
+  height: 120px;
+}
+
+.player-box .box {
+  width: 160px;
+  height: 160px;
+} 
